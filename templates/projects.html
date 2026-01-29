@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Projects - My Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="display-4 text-center mb-4">My Projects</h1>
+        <p class="lead text-center text-muted">A showcase of my recent work and accomplishments</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            {% for project in projects %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card project-card h-100 border-0 shadow-sm">
+                    <div class="project-image-wrapper bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-laptop-code fa-4x text-muted"></i>
+                        <!-- Replace with: <img src="{{ url_for('static', filename='images/' + project.image) }}" class="card-img-top" alt="{{ project.title }}"> -->
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text">{{ project.description }}</p>
+                        
+                        <div class="technologies mb-3">
+                            {% for tech in project.technologies %}
+                            <span class="badge bg-primary me-1 mb-1">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <div class="project-links">
+                            <a href="{{ project.github }}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+                                <i class="fab fa-github me-1"></i>GitHub
+                            </a>
+                            <a href="{{ project.demo }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-external-link-alt me-1"></i>Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Additional Projects CTA -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <div class="card border-0 shadow-sm bg-light">
+                    <div class="card-body py-5">
+                        <h3 class="mb-3">Want to see more?</h3>
+                        <p class="lead mb-4">Check out my GitHub profile for more projects and contributions</p>
+                        <a href="https://github.com/yourusername" target="_blank" class="btn btn-dark btn-lg">
+                            <i class="fab fa-github me-2"></i>Visit My GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
